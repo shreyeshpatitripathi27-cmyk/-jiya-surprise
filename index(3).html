@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe7f0">
+<title>A Little Note for Jiya 💗</title>
+<style>
+  :root { --pink:#f6a9c8; --deep:#8d3b62; --ink:#60334a; --cream:#fff9fc; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:22px 14px;
+    font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; color:var(--ink);
+    background: radial-gradient(circle at 15% 10%, #fff 0 8%, transparent 28%),
+                linear-gradient(145deg,#ffeaf2,#f8d9e9 55%,#fceef5);
+    overflow-x:hidden;
+  }
+  .sparkles { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .sparkles span { position:absolute; animation: float 8s linear infinite; opacity:.5; font-size:20px; }
+  @keyframes float { from{transform:translateY(105vh) rotate(0)} to{transform:translateY(-10vh) rotate(300deg)} }
+  .card {
+    width:min(100%,440px); position:relative; padding:28px 22px 24px; text-align:center;
+    border:1px solid #ffffffc9; border-radius:30px; background:#ffffffd9;
+    box-shadow:0 20px 60px #a34d7330; backdrop-filter:blur(8px);
+  }
+  .pill { display:inline-block; padding:7px 13px; border-radius:99px; background:#ffe8f1; color:#a34c73; font-size:12px; letter-spacing:.08em; font-weight:800; }
+  .hero { font-size:62px; margin:14px 0 4px; filter:drop-shadow(0 7px 8px #e9a2bf55); }
+  h1 { color:var(--deep); font-size:clamp(28px,8vw,36px); margin:5px 0 8px; }
+  .sub { line-height:1.6; margin:0 auto 20px; max-width:320px; color:#80566a; }
+  button {
+    border:0; border-radius:16px; padding:14px 18px; width:100%; margin:7px 0;
+    font:700 15px inherit; font-size:15px; cursor:pointer; transition:transform .15s, box-shadow .15s;
+  }
+  button:active { transform:scale(.98) }
+  .primary { color:white; background:linear-gradient(135deg,#e879a7,#c75b8b); box-shadow:0 8px 18px #d96e9b45; }
+  .soft { color:#9b4b70; background:#ffedf4; border:1px solid #f7d2e1; }
+  .letter {
+    display:none; margin:17px 0 8px; padding:20px 17px; border-radius:20px;
+    background:linear-gradient(145deg,#fff5f9,#fff); border:1px dashed #e9a1bf; text-align:left;
+    line-height:1.75; animation: appear .35s ease both;
+  }
+  .letter.show { display:block }
+  @keyframes appear { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .letter h2 { text-align:center; color:#b44d79; margin:0 0 12px; font-size:23px; }
+  .letter p { margin:9px 0; }
+  .hidden-note { display:none; padding:14px; background:#fff0f6; border-radius:16px; margin-top:10px; color:#914766; line-height:1.6; }
+  .hidden-note.show { display:block; animation:appear .3s ease }
+  .footer { margin:18px 0 0; font-size:12px; color:#ad7c92; }
+  .choices { display:none; margin-top:12px; }
+  .choices.show { display:block }
+  .response { min-height:25px; color:#9a4c70; font-weight:700; line-height:1.5; margin:10px 0 0; }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important } }
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true">
+  <span style="left:8%;animation-delay:-2s">♡</span><span style="left:25%;animation-delay:-5s">✦</span>
+  <span style="left:48%;animation-delay:-1s">♡</span><span style="left:70%;animation-delay:-4s">✧</span>
+  <span style="left:89%;animation-delay:-6s">♡</span>
+</div>
+<main class="card">
+  <div class="pill">A LITTLE NOTE, JUST FOR YOU</div>
+  <div class="hero" aria-hidden="true">🧸💗</div>
+  <h1>Hey, Jiya!</h1>
+  <p class="sub">Someone made a tiny corner of the internet to say something important.</p>
+  <button class="primary" id="openBtn">Open your little surprise 💌</button>
+
+  <section class="letter" id="letter" aria-live="polite">
+    <h2>I'm sorry, Jiya 🥺</h2>
+    <p>I know you're upset, and I don't want to brush your feelings aside.</p>
+    <p>I'm genuinely sorry if I hurt you. You matter to me, and I want to understand how you feel—not just say sorry and move on.</p>
+    <p>I'll try to listen better, communicate honestly, and show through my actions that I mean it.</p>
+    <p style="text-align:center;color:#b44d79;font-weight:800">No pressure to reply right away. Take your time. 🌷</p>
+    <button class="soft" id="promiseBtn">A tiny promise 🤞</button>
+    <div class="hidden-note" id="promise">I'll do my best to learn from this and not repeat the same mistake. Your feelings deserve care and respect. 💗</div>
+  </section>
+
+  <button class="soft" id="giftBtn">Tap for a tiny surprise 🎁</button>
+  <div class="hidden-note" id="gift" aria-live="polite">🌸 Sending you a virtual bouquet and a reminder: you deserve kindness, patience, and a proper apology.</div>
+
+  <button class="soft" id="angryBtn">Still angry? 😤</button>
+  <div class="hidden-note" id="angry" aria-live="polite">That's okay. I won't rush you. I'll give you the time and space you need. 🫶</div>
+
+  <div class="choices" id="choices">
+    <p style="font-weight:800;color:#914766">How are you feeling?</p>
+    <button class="primary" id="forgiveBtn">I'm ready to talk 💗</button>
+    <button class="soft" id="timeBtn">I need a little time 🌷</button>
+    <p class="response" id="response" aria-live="polite"></p>
+  </div>
+  <p class="footer">Made with care • Especially for Jiya ✨</p>
+</main>
+<script>
+  const show = id => document.getElementById(id).classList.toggle('show');
+  document.getElementById('openBtn').addEventListener('click', () => {
+    show('letter');
+    document.getElementById('choices').classList.add('show');
+    document.getElementById('openBtn').textContent = document.getElementById('letter').classList.contains('show') ? 'Close the letter 💌' : 'Open your little surprise 💌';
+  });
+  document.getElementById('promiseBtn').addEventListener('click', () => show('promise'));
+  document.getElementById('giftBtn').addEventListener('click', () => show('gift'));
+  document.getElementById('angryBtn').addEventListener('click', () => show('angry'));
+  document.getElementById('forgiveBtn').addEventListener('click', () => document.getElementById('response').textContent = 'Thank you for being willing to talk. I’m listening. 💗');
+  document.getElementById('timeBtn').addEventListener('click', () => document.getElementById('response').textContent = 'Of course. Take all the time you need. 🌷');
+</script>
+</body>
+</html>
